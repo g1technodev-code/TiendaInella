@@ -13,4 +13,6 @@ export interface ApparelRepository {
   findById(id: string): Promise<ApparelVariant | null>;
   findBySku(sku: string): Promise<ApparelVariant | null>;
   search(filters: ApparelVariantSearchFilters): Promise<ApparelVariant[]>;
+  /** Atomically decrements stock; throws if there isn't enough stock available. */
+  decrementStock(id: string, quantity: number): Promise<void>;
 }

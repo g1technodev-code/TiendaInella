@@ -5,9 +5,9 @@ import { FindTechProductByImeiUseCase } from "../../use-cases/find-tech-product-
 import { GetTechProductByIdUseCase } from "../../use-cases/get-tech-product-by-id.use-case";
 import { ListTechProductsUseCase } from "../../use-cases/list-tech-products.use-case";
 import { UpdateTechProductUseCase } from "../../use-cases/update-tech-product.use-case";
-import { TechProductRepositoryImpl } from "../persistence/tech-product.repository.impl";
+import { PrismaTechProductRepository } from "../persistence/tech-product.repository.impl";
 
-const repository = new TechProductRepositoryImpl();
+const repository = new PrismaTechProductRepository();
 
 const listTechProducts = new ListTechProductsUseCase(repository);
 const getTechProductById = new GetTechProductByIdUseCase(repository);

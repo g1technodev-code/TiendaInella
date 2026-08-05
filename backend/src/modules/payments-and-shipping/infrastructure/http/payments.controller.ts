@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
 import { ProcessPaymentUseCase } from "../../use-cases/process-payment.use-case";
 import { RefundPaymentUseCase } from "../../use-cases/refund-payment.use-case";
-import { PaymentGatewayAdapter } from "../gateways/payment-gateway.adapter";
+import { FakePaymentGatewayAdapter } from "../gateways/fake-payment-gateway.adapter";
 
-const paymentGateway = new PaymentGatewayAdapter();
+const paymentGateway = new FakePaymentGatewayAdapter();
 
 const processPayment = new ProcessPaymentUseCase(paymentGateway);
 const refundPayment = new RefundPaymentUseCase(paymentGateway);

@@ -6,6 +6,7 @@ import {
 import { iPhoneVariant } from "../domain/iphone-variant.entity";
 import { prisma } from "../../../shared/infrastructure/database/prisma-client";
 import { toIPhoneAttributes, toIPhoneAttributesJson } from "./iphone-attributes.mapper";
+import { ValidationError } from "../../../shared/errors/app-error";
 
 /**
  * `Product`/`ProductVariant` are shared, generic tables (see prisma/schema.prisma) used by
@@ -90,6 +91,17 @@ export class PrismaIPhoneRepository implements iPhoneRepository {
     });
 
     return rows.map((row) => this.toDomain(row));
+  }
+
+  async decrementStock(id: string, quantity: number): Promise<void> {
+    const result = await this.client.productVariant.updateMany({
+      where: { id, stock: { gte: quantity } },
+      data: { stock: { decrement: quantity } },
+    });
+
+    if (result.count !== 1) {
+      throw new ValidationError("Stock insuficiente");
+    }
   }
 
   private toDomain(row: ProductVariant): iPhoneVariant {

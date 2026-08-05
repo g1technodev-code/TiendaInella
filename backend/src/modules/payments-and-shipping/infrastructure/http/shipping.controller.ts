@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
 import { CalculateShippingCostUseCase } from "../../use-cases/calculate-shipping-cost.use-case";
-import { ShippingProviderAdapter } from "../gateways/shipping-provider.adapter";
+import { FakeShippingProviderAdapter } from "../gateways/fake-shipping-provider.adapter";
 
-const shippingProvider = new ShippingProviderAdapter();
+const shippingProvider = new FakeShippingProviderAdapter();
 
 const calculateShippingCost = new CalculateShippingCostUseCase(shippingProvider);
 

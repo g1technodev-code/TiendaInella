@@ -6,6 +6,7 @@ import {
 } from "../domain/apparel-repository.interface";
 import { ApparelVariant } from "../domain/apparel-variant.entity";
 import { toApparelAttributes, toApparelAttributesJson } from "./apparel-attributes.mapper";
+import { ValidationError } from "../../../shared/errors/app-error";
 
 /**
  * `Product`/`ProductVariant` are shared, generic tables (see prisma/schema.prisma) used by
@@ -80,6 +81,17 @@ export class PrismaApparelRepository implements ApparelRepository {
     });
 
     return rows.map((row) => this.toDomain(row));
+  }
+
+  async decrementStock(id: string, quantity: number): Promise<void> {
+    const result = await this.client.productVariant.updateMany({
+      where: { id, stock: { gte: quantity } },
+      data: { stock: { decrement: quantity } },
+    });
+
+    if (result.count !== 1) {
+      throw new ValidationError("Stock insuficiente");
+    }
   }
 
   private toDomain(row: ProductVariant): ApparelVariant {

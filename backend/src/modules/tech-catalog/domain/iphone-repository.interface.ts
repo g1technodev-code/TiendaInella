@@ -14,4 +14,6 @@ export interface iPhoneRepository {
   findBySku(sku: string): Promise<iPhoneVariant | null>;
   findByImei(imei: string): Promise<iPhoneVariant | null>;
   search(filters: iPhoneVariantSearchFilters): Promise<iPhoneVariant[]>;
+  /** Atomically decrements stock; throws if there isn't enough stock available. */
+  decrementStock(id: string, quantity: number): Promise<void>;
 }

@@ -1,14 +1,26 @@
 import { Request, Response } from "express";
+import { PrismaApparelRepository } from "../../../apparel-catalog/infrastructure/prisma-apparel.repository";
+import { PrismaIPhoneRepository } from "../../../tech-catalog/infrastructure/prisma-iphone.repository";
+import { FakePaymentGatewayAdapter } from "../../../payments-and-shipping/infrastructure/gateways/fake-payment-gateway.adapter";
 import { CheckoutCartUseCase } from "../../use-cases/checkout-cart.use-case";
 import { GetOrderByIdUseCase } from "../../use-cases/get-order-by-id.use-case";
 import { ListOrdersByUserUseCase } from "../../use-cases/list-orders-by-user.use-case";
-import { CartRepositoryImpl } from "../persistence/cart.repository.impl";
-import { OrderRepositoryImpl } from "../persistence/order.repository.impl";
+import { PrismaCartRepository } from "../persistence/cart.repository.impl";
+import { PrismaOrderRepository } from "../persistence/order.repository.impl";
 
-const cartRepository = new CartRepositoryImpl();
-const orderRepository = new OrderRepositoryImpl();
+const cartRepository = new PrismaCartRepository();
+const orderRepository = new PrismaOrderRepository();
+const apparelRepository = new PrismaApparelRepository();
+const iPhoneRepository = new PrismaIPhoneRepository();
+const paymentGateway = new FakePaymentGatewayAdapter();
 
-const checkoutCart = new CheckoutCartUseCase(cartRepository, orderRepository);
+const checkoutCart = new CheckoutCartUseCase(
+  cartRepository,
+  orderRepository,
+  apparelRepository,
+  iPhoneRepository,
+  paymentGateway
+);
 const getOrderById = new GetOrderByIdUseCase(orderRepository);
 const listOrdersByUser = new ListOrdersByUserUseCase(orderRepository);
 

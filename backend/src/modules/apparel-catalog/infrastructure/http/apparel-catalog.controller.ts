@@ -4,9 +4,9 @@ import { DeleteApparelProductUseCase } from "../../use-cases/delete-apparel-prod
 import { GetApparelProductByIdUseCase } from "../../use-cases/get-apparel-product-by-id.use-case";
 import { ListApparelProductsUseCase } from "../../use-cases/list-apparel-products.use-case";
 import { UpdateApparelProductUseCase } from "../../use-cases/update-apparel-product.use-case";
-import { ApparelProductRepositoryImpl } from "../persistence/apparel-product.repository.impl";
+import { PrismaApparelProductRepository } from "../persistence/apparel-product.repository.impl";
 
-const repository = new ApparelProductRepositoryImpl();
+const repository = new PrismaApparelProductRepository();
 
 const listApparelProducts = new ListApparelProductsUseCase(repository);
 const getApparelProductById = new GetApparelProductByIdUseCase(repository);

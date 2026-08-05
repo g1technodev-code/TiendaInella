@@ -17,6 +17,9 @@ export interface AddCartItemInput {
   quantity: number;
 }
 
+/** Internal repository input once the use-case has resolved the variant's current price. */
+export type AddCartItemWithPrice = AddCartItemInput & { unitPrice: number };
+
 export interface CartTotals {
   subtotal: number;
   itemCount: number;
