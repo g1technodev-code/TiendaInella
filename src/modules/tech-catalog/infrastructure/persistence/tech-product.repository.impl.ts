@@ -19,7 +19,8 @@ export class TechProductRepositoryImpl implements TechCatalogRepository {
 
   async findByImei(imei: string): Promise<TechProduct | null> {
     return (
-      this.products.find((product) => product.units.some((unit) => unit.imei === imei)) ?? null
+      this.products.find((product) => product.variants.some((variant) => variant.imei === imei)) ??
+      null
     );
   }
 

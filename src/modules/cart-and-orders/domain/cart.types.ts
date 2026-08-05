@@ -4,7 +4,7 @@ export interface CartItem {
   id: string;
   type: CartItemType;
   productId: string;
-  /** ApparelVariant.id for "apparel" items, TechUnit.id for "tech" items */
+  /** ApparelVariant.id for "apparel" items, iPhoneVariant.id for "tech" items */
   variantId: string;
   quantity: number;
   unitPrice: number;

@@ -1,4 +1,5 @@
-import { ApparelMaterial, ApparelVariant, SizeGuideEntry } from "./apparel-product.types";
+import { ApparelMaterial, SizeGuideEntry } from "./apparel-product.types";
+import { ApparelVariant } from "./apparel-variant.entity";
 
 export class ApparelProduct {
   constructor(

@@ -1,4 +1,4 @@
-import { TechUnit } from "./tech-product.types";
+import { iPhoneVariant } from "./iphone-variant.entity";
 
 export class TechProduct {
   constructor(
@@ -7,12 +7,12 @@ export class TechProduct {
     public description: string,
     public model: string,
     public price: number,
-    public units: TechUnit[],
+    public variants: iPhoneVariant[],
     public readonly createdAt: Date = new Date(),
     public updatedAt: Date = new Date()
   ) {}
 
   get totalStock(): number {
-    return this.units.reduce((total, unit) => total + unit.stock, 0);
+    return this.variants.reduce((total, variant) => total + variant.stock, 0);
   }
 }

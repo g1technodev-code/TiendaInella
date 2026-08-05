@@ -1,6 +1,4 @@
-export type ApparelSize = "XS" | "S" | "M" | "L" | "XL" | "XXL";
-
-export type ApparelColor = string;
+import { ApparelSize, ApparelVariant } from "./apparel-variant.entity";
 
 export type ApparelMaterial = string;
 
@@ -12,19 +10,11 @@ export interface SizeGuideEntry {
   lengthCm?: number;
 }
 
-export interface ApparelVariant {
-  id: string;
-  size: ApparelSize;
-  color: ApparelColor;
-  stock: number;
-  sku: string;
-}
-
 export interface CreateApparelProductInput {
   name: string;
   description: string;
   price: number;
   materials: ApparelMaterial[];
-  variants: Omit<ApparelVariant, "id">[];
+  variants: Omit<ApparelVariant, "id" | "productId" | "createdAt" | "updatedAt">[];
   sizeGuide: SizeGuideEntry[];
 }
