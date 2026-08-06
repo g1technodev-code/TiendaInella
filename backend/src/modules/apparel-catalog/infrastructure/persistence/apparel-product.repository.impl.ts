@@ -71,6 +71,7 @@ export class PrismaApparelProductRepository implements ApparelCatalogRepository 
         type: ProductType.APPAREL,
         basePrice: new Prisma.Decimal(input.price),
         attributes: toProductAttributesJson(input.materials, input.sizeGuide),
+        images: input.images,
         variants: {
           create: input.variants.map((variant) => ({
             sku: variant.sku,
@@ -101,6 +102,7 @@ export class PrismaApparelProductRepository implements ApparelCatalogRepository 
           ...(input.name !== undefined ? { title: input.name } : {}),
           ...(input.description !== undefined ? { description: input.description } : {}),
           ...(input.price !== undefined ? { basePrice: new Prisma.Decimal(input.price) } : {}),
+          ...(input.images !== undefined ? { images: input.images } : {}),
           ...(input.materials !== undefined || input.sizeGuide !== undefined
             ? {
                 attributes: toProductAttributesJson(
@@ -162,6 +164,7 @@ export class PrismaApparelProductRepository implements ApparelCatalogRepository 
       materials,
       variants,
       sizeGuide,
+      row.images,
       row.createdAt,
       row.updatedAt
     );

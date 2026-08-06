@@ -10,6 +10,7 @@ export class ApparelProduct {
     public materials: ApparelMaterial[],
     public variants: ApparelVariant[],
     public sizeGuide: SizeGuideEntry[],
+    public images: string[] = [],
     public readonly createdAt: Date = new Date(),
     public updatedAt: Date = new Date()
   ) {}

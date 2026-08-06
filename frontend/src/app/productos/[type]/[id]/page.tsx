@@ -103,6 +103,7 @@ export default function ProductDetailPage() {
           name={product.name}
           color={loaded.kind === "apparel" ? loaded.product.variants[0]?.attributes.hexColor ?? "#8b5cf6" : "#111827"}
           type={loaded.kind}
+          imageUrl={product.images[0]}
         />
       </div>
 

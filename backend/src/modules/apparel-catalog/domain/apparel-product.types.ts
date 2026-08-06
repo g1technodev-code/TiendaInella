@@ -17,4 +17,5 @@ export interface CreateApparelProductInput {
   materials: ApparelMaterial[];
   variants: Omit<ApparelVariant, "id" | "productId" | "createdAt" | "updatedAt">[];
   sizeGuide: SizeGuideEntry[];
+  images: string[];
 }

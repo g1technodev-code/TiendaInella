@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { login } from "../../lib/api/auth";
+import { getUserProfile } from "../../lib/api/users";
 import { useSessionStore } from "../../store/session-store";
 import { FormField } from "../../components/form-field";
 import { ErrorBanner } from "../../components/error-banner";
@@ -28,7 +29,9 @@ export default function LoginPage() {
         email: String(formData.get("email")),
         password: String(formData.get("password")),
       });
-      setSession(result);
+
+      const profile = await getUserProfile(result.userId, result.token).catch(() => null);
+      setSession({ ...result, fullName: profile?.fullName });
       router.push("/");
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "No se pudo iniciar sesión.");

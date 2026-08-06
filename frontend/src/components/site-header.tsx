@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AuthStatus } from "./auth-status";
 import { CartBadge } from "./cart-badge";
 
 export function SiteHeader() {
@@ -12,9 +13,7 @@ export function SiteHeader() {
           <Link href="/productos" className="hover:text-brand-700">
             Productos
           </Link>
-          <Link href="/login" className="hover:text-brand-700">
-            Ingresar
-          </Link>
+          <AuthStatus />
           <CartBadge />
         </nav>
       </div>

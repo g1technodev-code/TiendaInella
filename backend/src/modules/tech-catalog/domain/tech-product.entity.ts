@@ -8,6 +8,7 @@ export class TechProduct {
     public model: string,
     public price: number,
     public variants: iPhoneVariant[],
+    public images: string[] = [],
     public readonly createdAt: Date = new Date(),
     public updatedAt: Date = new Date()
   ) {}

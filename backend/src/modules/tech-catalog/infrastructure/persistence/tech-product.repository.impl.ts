@@ -71,6 +71,7 @@ export class PrismaTechProductRepository implements TechCatalogRepository {
         type: ProductType.TECH_IPHONE,
         basePrice: new Prisma.Decimal(input.price),
         attributes: toProductAttributesJson(input.model),
+        images: input.images,
         variants: {
           create: input.variants.map((variant) => ({
             sku: variant.sku,
@@ -100,6 +101,7 @@ export class PrismaTechProductRepository implements TechCatalogRepository {
           ...(input.name !== undefined ? { title: input.name } : {}),
           ...(input.description !== undefined ? { description: input.description } : {}),
           ...(input.price !== undefined ? { basePrice: new Prisma.Decimal(input.price) } : {}),
+          ...(input.images !== undefined ? { images: input.images } : {}),
           ...(input.model !== undefined ? { attributes: toProductAttributesJson(input.model) } : {}),
         },
       });
@@ -158,6 +160,7 @@ export class PrismaTechProductRepository implements TechCatalogRepository {
       model,
       row.basePrice.toNumber(),
       variants,
+      row.images,
       row.createdAt,
       row.updatedAt
     );

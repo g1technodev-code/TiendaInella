@@ -45,6 +45,8 @@ model Product {
   basePrice   Decimal     @map("base_price") @db.Decimal(10, 2)
   /// Catalog-specific extras that don't fit a shared column: { materials, sizeGuide } for APPAREL, { model } for TECH_IPHONE.
   attributes  Json?
+  /// Ordered list of image URLs (served from /uploads, see shared/middlewares/upload.middleware.ts).
+  images      String[]    @default([])
   createdAt   DateTime    @default(now()) @map("created_at")
   updatedAt   DateTime    @updatedAt @map("updated_at")
 

@@ -6,4 +6,5 @@ export interface CreateTechProductInput {
   model: string; // e.g. "iPhone 15 Pro"
   price: number;
   variants: Omit<iPhoneVariant, "id" | "productId" | "createdAt" | "updatedAt">[];
+  images: string[];
 }

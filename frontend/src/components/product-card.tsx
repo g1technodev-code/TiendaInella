@@ -9,7 +9,12 @@ export function ProductCard({ product }: { product: ProductSummary }) {
       href={`/productos/${product.type}/${product.id}`}
       className="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white p-3 transition hover:shadow-md"
     >
-      <ProductThumbnail name={product.name} color={product.swatchColor} type={product.type} />
+      <ProductThumbnail
+        name={product.name}
+        color={product.swatchColor}
+        type={product.type}
+        imageUrl={product.imageUrl}
+      />
       <div className="mt-3 flex flex-1 flex-col">
         <span className="text-xs font-medium uppercase tracking-wide text-brand-600">
           {product.subtitle}

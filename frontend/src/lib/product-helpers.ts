@@ -34,6 +34,7 @@ export interface ProductSummary {
   priceFrom: number;
   inStock: boolean;
   swatchColor: string;
+  imageUrl?: string;
 }
 
 export function apparelToSummary(product: ApparelProduct): ProductSummary {
@@ -45,6 +46,7 @@ export function apparelToSummary(product: ApparelProduct): ProductSummary {
     priceFrom: priceRange(product.variants, product.price).min,
     inStock: isProductInStock(product.variants),
     swatchColor: product.variants[0]?.attributes.hexColor ?? "#8b5cf6",
+    imageUrl: product.images[0],
   };
 }
 
@@ -57,5 +59,6 @@ export function techToSummary(product: TechProduct): ProductSummary {
     priceFrom: priceRange(product.variants, product.price).min,
     inStock: isProductInStock(product.variants),
     swatchColor: "#111827",
+    imageUrl: product.images[0],
   };
 }

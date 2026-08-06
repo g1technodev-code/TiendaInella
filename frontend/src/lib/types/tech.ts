@@ -30,6 +30,18 @@ export interface TechProduct {
   model: string;
   price: number;
   variants: IPhoneVariant[];
+  images: string[];
   createdAt: string;
   updatedAt: string;
+}
+
+export type IPhoneVariantInput = Omit<IPhoneVariant, "id" | "productId" | "createdAt" | "updatedAt">;
+
+export interface CreateTechProductInput {
+  name: string;
+  description: string;
+  model: string;
+  price: number;
+  images: string[];
+  variants: IPhoneVariantInput[];
 }
