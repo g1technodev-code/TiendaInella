@@ -9,7 +9,7 @@ async function seedApparel() {
       name: "Remera Oversize Algodón",
       description: "Remera de corte oversize en algodón peinado 24/1, ideal para uso diario.",
       price: 14999,
-      images: ["/uploads/seed-remera-oversize.svg"],
+      images: ["/uploads/buzo-prueba.jpg"],
       materials: ["Algodón 100%"],
       sizeGuide: [
         { size: "S", chestCm: 104, lengthCm: 68 },
@@ -26,7 +26,7 @@ async function seedApparel() {
       name: "Buzo Canguro Frisa",
       description: "Buzo canguro con capucha, frisa interior y bolsillo canguro.",
       price: 27999,
-      images: ["/uploads/seed-buzo-canguro.svg"],
+      images: ["/uploads/buzo-prueba.jpg"],
       materials: ["Algodón 80%", "Poliéster 20%"],
       sizeGuide: [
         { size: "M", chestCm: 112, lengthCm: 66 },
@@ -43,7 +43,7 @@ async function seedApparel() {
       name: "Campera Rompeviento",
       description: "Campera liviana impermeable con capucha plegable, ideal para media estación.",
       price: 34999,
-      images: ["/uploads/seed-campera-rompeviento.svg"],
+      images: ["/uploads/buzo-prueba.jpg"],
       materials: ["Poliéster 100%"],
       sizeGuide: [
         { size: "S", chestCm: 100, lengthCm: 64 },
@@ -60,7 +60,7 @@ async function seedApparel() {
       name: "Jean Slim Fit",
       description: "Jean de corte slim con elastano para mayor comodidad.",
       price: 32999,
-      images: ["/uploads/seed-jean-slim.svg"],
+      images: ["/uploads/buzo-prueba.jpg"],
       materials: ["Algodón 98%", "Elastano 2%"],
       sizeGuide: [
         { size: "S", waistCm: 76, hipCm: 96, lengthCm: 100 },
@@ -105,7 +105,7 @@ async function seedTech() {
       model: "iPhone 13",
       description: 'iPhone 13 con chip A15 Bionic, pantalla Super Retina XDR de 6.1".',
       price: 599999,
-      images: ["/uploads/seed-iphone-13.svg"],
+      images: ["/uploads/iphone-prueba.jpg"],
       variants: [
         { sku: "IP13-128-BLU", imei: "352000111111111", price: 599999, stock: 7, attributes: { storage: "128GB", color: "Azul", condition: "GRADE_A", batteryHealthPercentage: 88, includesBox: true, warrantyMonths: 6 } },
         { sku: "IP13-256-MID", imei: "352000111111112", price: 679999, stock: 4, attributes: { storage: "256GB", color: "Medianoche", condition: "GRADE_B", batteryHealthPercentage: 82, includesBox: false, warrantyMonths: 3 } },
@@ -116,7 +116,7 @@ async function seedTech() {
       model: "iPhone 14",
       description: "iPhone 14 con chip A15 Bionic mejorado y sistema de cámaras avanzado.",
       price: 749999,
-      images: ["/uploads/seed-iphone-14.svg"],
+      images: ["/uploads/iphone-prueba.jpg"],
       variants: [
         { sku: "IP14-128-BLK", imei: "352000111111113", price: 749999, stock: 9, attributes: { storage: "128GB", color: "Negro", condition: "GRADE_A", batteryHealthPercentage: 91, includesBox: true, warrantyMonths: 6 } },
         { sku: "IP14-256-BLU", imei: "352000111111114", price: 849999, stock: 5, attributes: { storage: "256GB", color: "Azul", condition: "NEW", batteryHealthPercentage: 100, includesBox: true, warrantyMonths: 12 } },
@@ -127,7 +127,7 @@ async function seedTech() {
       model: "iPhone 15",
       description: "iPhone 15 con Dynamic Island, cámara de 48MP y conector USB-C.",
       price: 999999,
-      images: ["/uploads/seed-iphone-15.svg"],
+      images: ["/uploads/iphone-prueba.jpg"],
       variants: [
         { sku: "IP15-128-PNK", imei: "352000111111115", price: 999999, stock: 10, attributes: { storage: "128GB", color: "Rosa", condition: "NEW", batteryHealthPercentage: 100, includesBox: true, warrantyMonths: 12 } },
         { sku: "IP15-256-BLK", imei: "352000111111116", price: 1099999, stock: 6, attributes: { storage: "256GB", color: "Negro", condition: "NEW", batteryHealthPercentage: 100, includesBox: true, warrantyMonths: 12 } },
@@ -139,7 +139,7 @@ async function seedTech() {
       model: "iPhone 15 Pro",
       description: "iPhone 15 Pro con chasis de titanio, chip A17 Pro y zoom óptico 3x.",
       price: 1399999,
-      images: ["/uploads/seed-iphone-15-pro.svg"],
+      images: ["/uploads/iphone-prueba.jpg"],
       variants: [
         { sku: "IP15P-256-TIT", imei: "352000111111118", price: 1399999, stock: 8, attributes: { storage: "256GB", color: "Titanio natural", condition: "NEW", batteryHealthPercentage: 100, includesBox: true, warrantyMonths: 12 } },
         { sku: "IP15P-512-BLU", imei: "352000111111119", price: 1599999, stock: 4, attributes: { storage: "512GB", color: "Titanio azul", condition: "NEW", batteryHealthPercentage: 100, includesBox: true, warrantyMonths: 12 } },
