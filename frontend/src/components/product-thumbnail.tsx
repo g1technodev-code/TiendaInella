@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { mediaUrl } from "../lib/media-url";
 
 interface ProductThumbnailProps {
@@ -11,11 +12,12 @@ export function ProductThumbnail({ name, type, imageUrl }: ProductThumbnailProps
   const finalImage = imageUrl || (type === "tech" ? "/uploads/iphone-prueba.jpg" : "/uploads/buzo-prueba.jpg");
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
+    <Image
       src={mediaUrl(finalImage)}
       alt={name}
-      className="aspect-square w-full rounded-xl object-cover shadow-2xs"
+      fill
+      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+      className="rounded-xl object-cover shadow-2xs"
     />
   );
 }
