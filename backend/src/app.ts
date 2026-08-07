@@ -2,8 +2,6 @@ import cors from "cors";
 import express, { Application } from "express";
 import { httpErrorHandler } from "./shared/errors/http-error-handler.middleware";
 import { notFoundMiddleware } from "./shared/middlewares/not-found.middleware";
-import { UPLOADS_DIR } from "./shared/middlewares/upload.middleware";
-
 import { apparelCatalogRouter } from "./modules/apparel-catalog/infrastructure/http/apparel-catalog.routes";
 import { techCatalogRouter } from "./modules/tech-catalog/infrastructure/http/tech-catalog.routes";
 import { cartRouter } from "./modules/cart-and-orders/infrastructure/http/cart.routes";
@@ -19,8 +17,6 @@ export function createApp(): Application {
 
   app.use(cors());
   app.use(express.json());
-  app.use("/uploads", express.static(UPLOADS_DIR));
-
   app.get("/health", (_req, res) => res.json({ status: "ok" }));
 
   app.use("/api/apparel-products", apparelCatalogRouter);
