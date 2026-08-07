@@ -1,3 +1,4 @@
+import path from "path";
 import cors from "cors";
 import express, { Application } from "express";
 import { httpErrorHandler } from "./shared/errors/http-error-handler.middleware";
@@ -17,6 +18,7 @@ export function createApp(): Application {
 
   app.use(cors());
   app.use(express.json());
+  app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
   app.get("/health", (_req, res) => res.json({ status: "ok" }));
 
   app.use("/api/apparel-products", apparelCatalogRouter);
