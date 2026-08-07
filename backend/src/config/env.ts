@@ -14,4 +14,8 @@ export const env = {
     apiKey: process.env.SHIPPING_PROVIDER_API_KEY ?? "",
     baseUrl: process.env.SHIPPING_PROVIDER_BASE_URL ?? "",
   },
+  supabase: {
+    url: process.env.SUPABASE_URL ?? "",
+    key: process.env.SUPABASE_ANON_KEY ?? "",
+  },
 };
