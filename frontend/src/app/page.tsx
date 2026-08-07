@@ -69,89 +69,82 @@ export default function HomePage() {
   return (
     <div className="flex flex-col gap-16 pb-12">
       {/* --- HERO SECTION --- */}
-      <section className="relative overflow-hidden rounded-3xl bg-neutral-950 text-white shadow-2xl">
-        {/* Decorative Background Gradients */}
-        <div className="absolute top-0 right-0 -mt-12 -mr-12 w-96 h-96 rounded-full bg-brand-600/30 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 -mb-20 w-80 h-80 rounded-full bg-fuchsia-600/20 blur-3xl pointer-events-none" />
+      <section className="relative overflow-hidden rounded-2xl bg-[#111111] text-white border border-[#202020] shadow-2xl">
+        {/* Subtle Ambient Lighting */}
+        <div className="absolute top-0 right-0 -mt-12 -mr-12 w-96 h-96 rounded-full bg-neutral-700/10 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 grid lg:grid-cols-12 gap-8 px-6 sm:px-10 py-12 lg:py-16 items-center">
           <div className="lg:col-span-7 flex flex-col items-start gap-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-brand-300">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#181818] border border-[#333333] text-xs font-medium text-neutral-300">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>Colección 2026 · Moda & Tecnología</span>
+              <span>E-Commerce Premium · Moda & Tecnología</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-[1.1]">
-              Tu estilo y tecnología, <br className="hidden sm:inline" />
-              <span className="bg-gradient-to-r from-brand-300 via-fuchsia-300 to-amber-300 bg-clip-text text-transparent">
-                al más alto nivel.
-              </span>
+            <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-[1.15] text-white">
+              Estilo urbano y tecnología premium <br className="hidden sm:inline" />
+              <span className="text-neutral-400">en una sola experiencia.</span>
             </h1>
 
-            <p className="text-sm sm:text-base text-neutral-300 max-w-xl font-normal leading-relaxed">
-              Descubrí una selección exclusiva de indumentaria urbana y los mejores modelos de iPhones. Calidad garantizada, envíos rápidos a todo el país y financiación en cuotas.
+            <p className="text-sm sm:text-base text-neutral-400 max-w-xl font-normal leading-relaxed">
+              Selección exclusiva de indumentaria sobria y tecnología probada. Stock real garantizado, atención directa por WhatsApp y despachos rápidos.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2 w-full sm:w-auto">
               <Link href="/productos">
-                <Button size="lg" className="w-full sm:w-auto font-bold shadow-lg shadow-brand-600/30">
-                  <ShoppingBag className="w-5 h-5 mr-2" /> Comprar Ahora
+                <Button size="lg" className="w-full sm:w-auto font-semibold bg-white text-black hover:bg-neutral-200">
+                  <ShoppingBag className="w-5 h-5 mr-2" /> Explorar Catálogo
                 </Button>
               </Link>
               <Link href="/productos?filter=tech">
-                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/20 bg-white/5 text-white hover:bg-white/15">
+                <Button size="lg" variant="outline" className="w-full sm:w-auto border-[#333333] bg-[#181818] text-white hover:bg-[#202020]">
                   <Flame className="w-5 h-5 mr-2 text-amber-400" /> Ver Ofertas
                 </Button>
               </Link>
             </div>
 
             {/* Quick Stats Ticker */}
-            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/10 w-full max-w-md">
+            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-[#202020] w-full max-w-md">
               <div>
-                <span className="text-xl sm:text-2xl font-black text-white">+10.000</span>
-                <p className="text-[11px] font-medium text-neutral-400">Clientes Felices</p>
+                <span className="text-xl sm:text-2xl font-bold text-white">100%</span>
+                <p className="text-[11px] font-medium text-neutral-400">Stock Real</p>
               </div>
               <div>
-                <span className="text-xl sm:text-2xl font-black text-white">24/48h</span>
-                <p className="text-[11px] font-medium text-neutral-400">Envíos Rápidos</p>
+                <span className="text-xl sm:text-2xl font-bold text-white">24/48h</span>
+                <p className="text-[11px] font-medium text-neutral-400">Despacho Exprés</p>
               </div>
               <div>
-                <span className="text-xl sm:text-2xl font-black text-white">4.9 ★</span>
-                <p className="text-[11px] font-medium text-neutral-400">Calificación Promedio</p>
+                <span className="text-xl sm:text-2xl font-bold text-white">Garantía</span>
+                <p className="text-[11px] font-medium text-neutral-400">Verificada</p>
               </div>
             </div>
           </div>
 
           {/* Right Hero Cards Showcase */}
           <div className="lg:col-span-5 hidden lg:flex flex-col gap-4 relative">
-            <div className="p-5 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 shadow-xl hover:scale-105 transition-transform duration-300">
+            <div className="p-5 rounded-xl bg-[#181818] border border-[#202020] shadow-xl hover:border-[#333333] transition-all">
               <div className="flex items-center gap-3 mb-3">
-                <div className="p-2.5 rounded-xl bg-brand-500/20 text-brand-300">
+                <div className="p-2.5 rounded-lg bg-[#202020] text-white">
                   <Smartphone className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-white text-sm">iPhones Seleccionados</h4>
-                  <p className="text-xs text-neutral-300">Nuevos y Reacondicionados A+</p>
+                  <h4 className="font-bold text-white text-sm">Tech & iPhones</h4>
+                  <p className="text-xs text-neutral-400">Garantizados con control de calidad</p>
                 </div>
               </div>
-              <span className="inline-block text-xs font-bold text-amber-300 bg-amber-500/20 px-2.5 py-1 rounded-full">
-                Hasta 12 cuotas sin interés
-              </span>
+              <Badge variant="brand">Garantía Inella</Badge>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 shadow-xl ml-8 hover:scale-105 transition-transform duration-300">
+            <div className="p-5 rounded-xl bg-[#181818] border border-[#202020] shadow-xl ml-6 hover:border-[#333333] transition-all">
               <div className="flex items-center gap-3 mb-3">
-                <div className="p-2.5 rounded-xl bg-fuchsia-500/20 text-fuchsia-300">
+                <div className="p-2.5 rounded-lg bg-[#202020] text-white">
                   <Shirt className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-white text-sm">Indumentaria Premium</h4>
-                  <p className="text-xs text-neutral-300">Algodón 100% & Diseños Exclusivos</p>
+                  <h4 className="font-bold text-white text-sm">Moda & Indumentaria</h4>
+                  <p className="text-xs text-neutral-400">Cortes modernos y confección premium</p>
                 </div>
               </div>
-              <span className="inline-block text-xs font-bold text-emerald-300 bg-emerald-500/20 px-2.5 py-1 rounded-full">
-                Envío Gratis desde $50.000
-              </span>
+              <Badge variant="brand">Calidad Textil</Badge>
             </div>
           </div>
         </div>
@@ -160,20 +153,20 @@ export default function HomePage() {
       {/* --- STORE BENEFITS SECTION --- */}
       <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { icon: Truck, title: "Envío Rápido", desc: "Entrega asegurada en 24 a 48 hs", color: "text-brand-600 bg-brand-50" },
-          { icon: CreditCard, title: "Cuotas Sin Interés", desc: "Hasta 12 cuotas con todas las tarjetas", color: "text-emerald-600 bg-emerald-50" },
-          { icon: ShieldCheck, title: "Garantía Oficial", desc: "Garantía en todos los productos", color: "text-amber-600 bg-amber-50" },
-          { icon: Headphones, title: "Soporte 24/7", desc: "Atención al cliente personalizada", color: "text-indigo-600 bg-indigo-50" },
+          { icon: Truck, title: "Envío Nacional", desc: "Despachos inmediatos a todo el país" },
+          { icon: CreditCard, title: "Pagos Flexibles", desc: "Efectivo, transferencia y tarjetas" },
+          { icon: ShieldCheck, title: "Garantía Oficial", desc: "Respaldo directo en tu compra" },
+          { icon: Headphones, title: "Soporte WhatsApp", desc: "Consultas y atención personal" },
         ].map((benefit, i) => (
           <div
             key={i}
-            className="flex flex-col items-center text-center p-5 rounded-2xl bg-white border border-neutral-200/80 shadow-2xs hover:border-brand-200 transition-colors"
+            className="flex flex-col items-center text-center p-5 rounded-xl bg-[#111111] border border-[#202020] shadow-md hover:border-[#333333] transition-colors"
           >
-            <div className={`p-3 rounded-2xl ${benefit.color} mb-3`}>
-              <benefit.icon className="w-6 h-6" />
+            <div className="p-3 rounded-lg bg-[#181818] text-white mb-3 border border-[#202020]">
+              <benefit.icon className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-neutral-900 text-sm">{benefit.title}</h4>
-            <p className="text-xs text-neutral-500 mt-1 leading-snug">{benefit.desc}</p>
+            <h4 className="font-bold text-white text-sm">{benefit.title}</h4>
+            <p className="text-xs text-neutral-400 mt-1 leading-snug">{benefit.desc}</p>
           </div>
         ))}
       </section>
@@ -182,56 +175,56 @@ export default function HomePage() {
       <section>
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-2xl font-black text-neutral-900 tracking-tight">Explorar Categorías</h2>
-            <p className="text-xs text-neutral-500 mt-0.5">Encontrá lo que buscas según tu preferencia</p>
+            <h2 className="text-2xl font-bold text-white tracking-tight">Categorías Principales</h2>
+            <p className="text-xs text-neutral-400 mt-0.5">Explorá las colecciones oficiales</p>
           </div>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
           <Link
             href="/productos?filter=apparel"
-            className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-neutral-900 to-neutral-800 p-8 text-white shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
+            className="group relative overflow-hidden rounded-xl bg-[#111111] border border-[#202020] p-8 text-white shadow-lg hover:border-[#333333] transition-all"
           >
-            <div className="relative z-10 flex flex-col justify-between h-full min-h-[180px]">
+            <div className="relative z-10 flex flex-col justify-between h-full min-h-[160px]">
               <div>
-                <Badge variant="brand" className="mb-3 bg-brand-500/20 text-brand-300 border-none">
-                  Moda urbana
+                <Badge variant="brand" className="mb-3">
+                  Colección Urbana
                 </Badge>
-                <h3 className="text-2xl font-extrabold text-white group-hover:text-brand-300 transition-colors">
+                <h3 className="text-2xl font-bold text-white group-hover:text-neutral-300 transition-colors">
                   Moda & Indumentaria
                 </h3>
-                <p className="text-xs text-neutral-300 mt-1 max-w-xs">
-                  Buzos, remeras y accesorios diseñados con materiales de máxima calidad.
+                <p className="text-xs text-neutral-400 mt-1 max-w-xs">
+                  Buzos, remeras y accesorios de estilo minimalista y alta durabilidad.
                 </p>
               </div>
-              <div className="flex items-center text-xs font-bold text-brand-300 mt-6 group-hover:translate-x-1 transition-transform">
-                Ver Colección de Ropa <ArrowRight className="w-4 h-4 ml-1" />
+              <div className="flex items-center text-xs font-semibold text-neutral-300 mt-6 group-hover:translate-x-1 transition-transform">
+                Ver Indumentaria <ArrowRight className="w-4 h-4 ml-1" />
               </div>
             </div>
-            <Shirt className="absolute -bottom-6 -right-6 w-44 h-44 text-white/5 group-hover:scale-110 transition-transform duration-500 pointer-events-none" />
+            <Shirt className="absolute -bottom-6 -right-6 w-40 h-40 text-neutral-800/40 group-hover:scale-105 transition-transform duration-500 pointer-events-none" />
           </Link>
 
           <Link
             href="/productos?filter=tech"
-            className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-950 via-brand-900 to-neutral-900 p-8 text-white shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
+            className="group relative overflow-hidden rounded-xl bg-[#111111] border border-[#202020] p-8 text-white shadow-lg hover:border-[#333333] transition-all"
           >
-            <div className="relative z-10 flex flex-col justify-between h-full min-h-[180px]">
+            <div className="relative z-10 flex flex-col justify-between h-full min-h-[160px]">
               <div>
-                <Badge variant="brand" className="mb-3 bg-fuchsia-500/20 text-fuchsia-300 border-none">
-                  Apple Tech
+                <Badge variant="brand" className="mb-3">
+                  Tecnología
                 </Badge>
-                <h3 className="text-2xl font-extrabold text-white group-hover:text-fuchsia-300 transition-colors">
-                  iPhones & Tecnología
+                <h3 className="text-2xl font-bold text-white group-hover:text-neutral-300 transition-colors">
+                  iPhones & Tech
                 </h3>
-                <p className="text-xs text-neutral-300 mt-1 max-w-xs">
-                  Modelos de iPhone probados y garantizados con la mejor relación calidad-precio.
+                <p className="text-xs text-neutral-400 mt-1 max-w-xs">
+                  Equipos probados, 100% funcionales y con garantía de satisfacción.
                 </p>
               </div>
-              <div className="flex items-center text-xs font-bold text-fuchsia-300 mt-6 group-hover:translate-x-1 transition-transform">
-                Ver Modelos de iPhone <ArrowRight className="w-4 h-4 ml-1" />
+              <div className="flex items-center text-xs font-semibold text-neutral-300 mt-6 group-hover:translate-x-1 transition-transform">
+                Ver Tecnología <ArrowRight className="w-4 h-4 ml-1" />
               </div>
             </div>
-            <Smartphone className="absolute -bottom-6 -right-6 w-44 h-44 text-white/5 group-hover:scale-110 transition-transform duration-500 pointer-events-none" />
+            <Smartphone className="absolute -bottom-6 -right-6 w-40 h-40 text-neutral-800/40 group-hover:scale-105 transition-transform duration-500 pointer-events-none" />
           </Link>
         </div>
       </section>
@@ -240,16 +233,16 @@ export default function HomePage() {
       <section>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
-            <div className="flex items-center gap-2 text-brand-600 text-xs font-bold uppercase tracking-wider mb-1">
-              <Zap className="w-4 h-4" /> Catálogo Destacado
+            <div className="flex items-center gap-2 text-neutral-400 text-xs font-bold uppercase tracking-wider mb-1">
+              <Zap className="w-4 h-4 text-amber-400" /> Selección Destacada
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-neutral-900 tracking-tight">
-              Los imperdibles de la tienda
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Productos Disponibles
             </h2>
           </div>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-neutral-100 border border-neutral-200/60 shrink-0">
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#111111] border border-[#202020] shrink-0">
             {[
               { id: "all", label: "Todos" },
               { id: "apparel", label: "Moda" },
@@ -258,10 +251,10 @@ export default function HomePage() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as "all" | "apparel" | "tech")}
-                className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === tab.id
-                    ? "bg-white text-neutral-900 shadow-xs"
-                    : "text-neutral-500 hover:text-neutral-900"
+                    ? "bg-[#202020] text-white border border-[#333333]"
+                    : "text-neutral-400 hover:text-white"
                 }`}
               >
                 {tab.label}
@@ -284,8 +277,8 @@ export default function HomePage() {
 
         <div className="mt-10 text-center">
           <Link href="/productos">
-            <Button variant="outline" size="lg" className="rounded-2xl font-bold">
-              Ver todos los productos <ArrowRight className="w-4 h-4 ml-2" />
+            <Button variant="outline" size="lg" className="rounded-xl font-semibold bg-[#111111] border-[#333333] text-white hover:bg-[#181818]">
+              Ver catálogo completo <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </Link>
         </div>
@@ -293,28 +286,24 @@ export default function HomePage() {
 
       {/* --- FLASH DEALS HIGHLIGHT --- */}
       {flashDeals.length > 0 && (
-        <section className="rounded-3xl bg-gradient-to-r from-rose-500 via-brand-600 to-fuchsia-600 p-1">
-          <div className="rounded-[22px] bg-white p-6 sm:p-8">
-            <div className="flex items-center justify-between mb-6">
-              <div className="flex items-center gap-2">
-                <Flame className="w-6 h-6 text-rose-500 fill-rose-500" />
-                <h3 className="text-xl font-black text-neutral-900">Ofertas de Tiempo Limitado</h3>
-              </div>
-              <Badge variant="sale" className="text-xs">
-                ¡Hasta 20% OFF!
-              </Badge>
+        <section className="rounded-xl bg-[#111111] border border-[#202020] p-6 sm:p-8">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-2">
+              <Flame className="w-5 h-5 text-amber-400" />
+              <h3 className="text-xl font-bold text-white">Ofertas Especiales</h3>
             </div>
-            <ProductGrid products={flashDeals} />
+            <Badge variant="sale">OFERTAS</Badge>
           </div>
+          <ProductGrid products={flashDeals} />
         </section>
       )}
 
       {/* --- TESTIMONIALS / REVIEWS SECTION --- */}
-      <section className="rounded-3xl bg-neutral-100/70 p-8 border border-neutral-200/60">
+      <section className="rounded-xl bg-[#111111] p-8 border border-[#202020]">
         <div className="text-center max-w-lg mx-auto mb-8">
-          <h3 className="text-xl font-black text-neutral-900">Lo que dicen nuestros clientes</h3>
-          <p className="text-xs text-neutral-500 mt-1">
-            Experiencias reales de personas que compraron en TiendaInella
+          <h3 className="text-xl font-bold text-white">Opiniones de Clientes</h3>
+          <p className="text-xs text-neutral-400 mt-1">
+            Experiencias de quienes ya compraron en TiendaInella
           </p>
         </div>
 
@@ -325,39 +314,36 @@ export default function HomePage() {
               city: "Buenos Aires",
               text: "Compré un iPhone 13 en impecable estado. Llegó en menos de 24 horas y con garantía. Excelente atención.",
               rating: 5,
-              item: "iPhone 13 128GB",
             },
             {
               name: "Sofía R.",
               city: "Córdoba",
               text: "Los buzos hoodies son de una calidad suprema, súper abrigados y el calce perfecto. Vuelvo a comprar seguro.",
               rating: 5,
-              item: "Hoodie Oversize Heavyweight",
             },
             {
               name: "Lucas P.",
               city: "Rosario",
-              text: "Proceso de compra súper fluido y claro. La atención por soporte resolvió mis dudas con el pago en cuotas al instante.",
+              text: "Proceso de compra súper fluido y claro. La atención por WhatsApp resolvió mis dudas al instante.",
               rating: 5,
-              item: "iPhone 15 Pro Max",
             },
           ].map((review, index) => (
-            <div key={index} className="p-5 rounded-2xl bg-white border border-neutral-200/80 shadow-2xs flex flex-col justify-between">
+            <div key={index} className="p-5 rounded-xl bg-[#181818] border border-[#202020] flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-1 text-amber-400 mb-3">
                   {[...Array(review.rating)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-amber-400" />
                   ))}
                 </div>
-                <p className="text-xs text-neutral-700 leading-relaxed italic">&quot;{review.text}&quot;</p>
+                <p className="text-xs text-neutral-300 leading-relaxed italic">&quot;{review.text}&quot;</p>
               </div>
-              <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center justify-between">
+              <div className="mt-4 pt-3 border-t border-[#202020] flex items-center justify-between">
                 <div>
-                  <h5 className="font-bold text-neutral-900 text-xs">{review.name}</h5>
+                  <h5 className="font-semibold text-white text-xs">{review.name}</h5>
                   <span className="text-[10px] text-neutral-400">{review.city}</span>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
-                  <CheckCircle2 className="w-3 h-3" /> Comprador verificado
+                <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-400 bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-800/30">
+                  <CheckCircle2 className="w-3 h-3" /> Verificado
                 </span>
               </div>
             </div>
@@ -366,19 +352,19 @@ export default function HomePage() {
       </section>
 
       {/* --- NEWSLETTER SECTION --- */}
-      <section className="rounded-3xl bg-neutral-900 text-white p-8 sm:p-12 relative overflow-hidden">
+      <section className="rounded-xl bg-[#111111] text-white p-8 sm:p-12 border border-[#202020] relative overflow-hidden">
         <div className="relative z-10 max-w-2xl mx-auto text-center flex flex-col items-center gap-4">
-          <div className="p-3 rounded-2xl bg-white/10 backdrop-blur-md">
-            <Send className="w-6 h-6 text-brand-300" />
+          <div className="p-3 rounded-xl bg-[#181818] border border-[#333333]">
+            <Send className="w-5 h-5 text-white" />
           </div>
-          <h3 className="text-2xl sm:text-3xl font-black">Sumate al Club Inella</h3>
-          <p className="text-xs sm:text-sm text-neutral-300">
-            Recibí cupones de descuento exclusivos, lanzamientos de indumentaria y ofertas relámpago antes que nadie.
+          <h3 className="text-2xl sm:text-3xl font-bold">Novedades & Descuentos</h3>
+          <p className="text-xs sm:text-sm text-neutral-400">
+            Recibí avisos de reposición de stock, nuevos ingresos y cupones exclusivos.
           </p>
 
           {subscribed ? (
-            <div className="p-4 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold text-sm animate-in zoom-in">
-              ¡Gracias por suscribirte! Te enviamos un cupón de 10% OFF a tu correo. 🎉
+            <div className="p-4 rounded-xl bg-emerald-950/60 text-emerald-300 border border-emerald-800/40 font-semibold text-sm">
+              ¡Gracias por suscribirte! Te avisaremos de los nuevos ingresos. 🎉
             </div>
           ) : (
             <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2 w-full max-w-md mt-2">
@@ -388,9 +374,9 @@ export default function HomePage() {
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
                 placeholder="Tu correo electrónico..."
-                className="px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-neutral-400 text-sm outline-none focus:border-brand-400 flex-1"
+                className="px-4 py-3 rounded-xl bg-[#181818] border border-[#333333] text-white placeholder:text-neutral-400 text-sm outline-none focus:border-neutral-500 flex-1"
               />
-              <Button type="submit" className="font-bold shrink-0">
+              <Button type="submit" className="font-semibold bg-white text-black hover:bg-neutral-200 shrink-0">
                 Suscribirme
               </Button>
             </form>

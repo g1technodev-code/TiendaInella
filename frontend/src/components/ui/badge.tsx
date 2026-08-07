@@ -2,20 +2,22 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
-  variant?: "brand" | "sale" | "new" | "bestseller" | "outline" | "secondary" | "success";
+  variant?: "brand" | "sale" | "new" | "bestseller" | "outline" | "secondary" | "success" | "lowStock" | "outOfStock";
 }
 
 export function Badge({ className, variant = "brand", children, ...props }: BadgeProps) {
-  const baseStyles = "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide transition-colors";
+  const baseStyles = "inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-medium tracking-wide transition-colors";
   
   const variants = {
-    brand: "bg-brand-100 text-brand-700 border border-brand-200",
-    sale: "bg-rose-500 text-white shadow-xs font-bold uppercase text-[10px]",
-    new: "bg-emerald-500 text-white font-bold uppercase text-[10px]",
-    bestseller: "bg-amber-500 text-white font-bold uppercase text-[10px]",
-    outline: "border border-neutral-300 text-neutral-700 bg-white",
-    secondary: "bg-neutral-100 text-neutral-800 border border-neutral-200",
-    success: "bg-emerald-100 text-emerald-800 border border-emerald-200",
+    brand: "bg-[#181818] text-white border border-[#333333]",
+    sale: "bg-[#181818] text-amber-300 border border-amber-500/30 font-bold uppercase text-[10px]",
+    new: "bg-[#181818] text-emerald-400 border border-emerald-500/30 font-bold uppercase text-[10px]",
+    bestseller: "bg-[#181818] text-white border border-neutral-600 font-bold uppercase text-[10px]",
+    outline: "border border-[#333333] text-neutral-300 bg-transparent",
+    secondary: "bg-[#202020] text-neutral-300 border border-[#333333]",
+    success: "bg-emerald-950/60 text-emerald-400 border border-emerald-800/40",
+    lowStock: "bg-amber-950/60 text-amber-400 border border-amber-800/40 font-semibold",
+    outOfStock: "bg-rose-950/60 text-rose-400 border border-rose-800/40 font-semibold",
   };
 
   return (

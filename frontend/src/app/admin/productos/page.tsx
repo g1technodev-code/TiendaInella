@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { Plus, Package, Smartphone, Shirt } from "lucide-react";
 import { getApparelProducts, deleteApparelProduct } from "../../../lib/api/apparel";
 import { getTechProducts, deleteTechProduct } from "../../../lib/api/tech";
 import { apparelToSummary, techToSummary, ProductSummary } from "../../../lib/product-helpers";
@@ -10,6 +11,7 @@ import { AdminProductTable } from "../../../components/admin/admin-product-table
 import { LoadingSpinner } from "../../../components/loading-spinner";
 import { ErrorBanner } from "../../../components/error-banner";
 import { ApiError } from "../../../lib/api/client";
+import { Button } from "../../../components/ui/button";
 
 type Filter = "all" | "apparel" | "tech";
 
@@ -61,38 +63,42 @@ export default function AdminProductsPage() {
   }, [products, filter]);
 
   const tabs: { id: Filter; label: string }[] = [
-    { id: "all", label: "Todo" },
-    { id: "apparel", label: "Ropa" },
-    { id: "tech", label: "Tech" },
+    { id: "all", label: "Todos los productos" },
+    { id: "apparel", label: "Moda & Ropa" },
+    { id: "tech", label: "iPhones & Tech" },
   ];
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-neutral-900">Productos</h1>
-        <div className="flex gap-2">
-          <Link
-            href="/admin/productos/nuevo?type=apparel"
-            className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
-          >
-            + Ropa
+    <div className="flex flex-col gap-6 pb-12">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#202020] pb-6">
+        <div>
+          <h1 className="text-2xl font-bold text-white tracking-tight">Gestión de Productos</h1>
+          <p className="text-xs text-neutral-400 mt-1">Crear, editar o eliminar productos e inventario</p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <Link href="/admin/productos/nuevo?type=apparel">
+            <Button size="sm" className="bg-white text-black hover:bg-neutral-200 font-semibold">
+              <Plus className="w-4 h-4 mr-1" /> Nuevo Ropa
+            </Button>
           </Link>
-          <Link
-            href="/admin/productos/nuevo?type=tech"
-            className="rounded-lg border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-700 hover:border-brand-400"
-          >
-            + Tech
+          <Link href="/admin/productos/nuevo?type=tech">
+            <Button size="sm" variant="outline" className="border-[#333333] bg-[#181818] text-white hover:bg-[#202020] font-semibold">
+              <Plus className="w-4 h-4 mr-1" /> Nuevo Tech
+            </Button>
           </Link>
         </div>
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setFilter(tab.id)}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium ${
-              filter === tab.id ? "bg-brand-600 text-white" : "border border-neutral-300 bg-white text-neutral-600"
+            className={`px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all border ${
+              filter === tab.id
+                ? "bg-[#181818] text-white border-[#333333]"
+                : "bg-[#111111] text-neutral-400 border-transparent hover:text-white"
             }`}
           >
             {tab.label}

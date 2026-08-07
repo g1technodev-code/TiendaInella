@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   ArrowLeft,
   ArrowRight,
-  Sparkles,
+  MessageCircle,
 } from "lucide-react";
 import { selectItemCount, selectSubtotal, useCartStore } from "../../store/cart-store";
 import { checkout } from "../../lib/api/orders";
@@ -29,6 +29,7 @@ import { Button } from "../../components/ui/button";
 
 const WEIGHT_PER_ITEM_GRAMS = 350;
 const DEFAULT_SHIPPING_COST = 3500;
+const ADMIN_WHATSAPP_NUMBER = "542645703023";
 
 const ORDER_STATUS_LABEL: Record<string, string> = {
   pending_payment: "Pendiente de Pago",
@@ -49,6 +50,7 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [order, setOrder] = useState<Order | null>(null);
+  const [savedItems, setSavedItems] = useState(items);
   const [shippingCost, setShippingCost] = useState(DEFAULT_SHIPPING_COST);
   const [shippingOption, setShippingOption] = useState<"standard" | "express" | "pickup">("standard");
   const [paymentOption, setPaymentOption] = useState<"card" | "transfer" | "mercadopago">("card");
@@ -69,6 +71,12 @@ export default function CheckoutPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    if (items.length > 0) {
+      setSavedItems(items);
+    }
+  }, [items]);
+
   async function handlePostalCodeBlur(pc: string) {
     if (!pc) return;
     setQuoting(true);
@@ -85,8 +93,8 @@ export default function CheckoutPage() {
     }
   }
 
-  const subtotal = selectSubtotal(items);
-  const itemCount = selectItemCount(items);
+  const subtotal = selectSubtotal(items.length > 0 ? items : savedItems);
+  const itemCount = selectItemCount(items.length > 0 ? items : savedItems);
 
   const transferDiscount = paymentOption === "transfer" ? Math.round(subtotal * 0.1) : 0;
   const currentShippingCost = shippingOption === "pickup" ? 0 : shippingOption === "express" ? shippingCost + 2000 : shippingCost;
@@ -105,7 +113,7 @@ export default function CheckoutPage() {
         />
         <div className="mt-6">
           <Link href="/productos">
-            <Button size="lg" className="font-bold">
+            <Button size="lg" className="font-semibold bg-white text-black hover:bg-neutral-200">
               Explorar productos
             </Button>
           </Link>
@@ -114,44 +122,77 @@ export default function CheckoutPage() {
     );
   }
 
+  // Generate WhatsApp message for instant confirmation notification
+  const generateWhatsAppUrl = () => {
+    if (!order) return "#";
+    const itemListText = (savedItems.length > 0 ? savedItems : items)
+      .map((i) => `• ${i.name} (x${i.quantity}) - ${formatPrice(i.unitPrice * i.quantity)}`)
+      .join("%0A");
+
+    const message = `🛍️ *¡NUEVA COMPRA EN INLA!*%0A%0A` +
+      `*Pedido:* %23${order.id}%0A` +
+      `*Cliente:* ${fullName || "Cliente"}%0A` +
+      `*Email:* ${email}%0A` +
+      `*Teléfono:* ${phone}%0A` +
+      `*Dirección:* ${street}, ${city}, ${state}%0A%0A` +
+      `*Productos:*%0A${itemListText}%0A%0A` +
+      `*Total Final:* ${formatPrice(order.shippingCost + subtotal - transferDiscount)}%0A` +
+      `*Método Pago:* ${paymentOption === "transfer" ? "Transferencia Bancaria" : paymentOption === "card" ? "Tarjeta de Crédito" : "Mercado Pago"}`;
+
+    return `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${message}`;
+  };
+
   // --- PASO 5: CONFIRMACIÓN Y RECIBO DE COMPRA ---
   if (order) {
+    const waUrl = generateWhatsAppUrl();
+
     return (
       <div className="mx-auto max-w-2xl py-8">
-        <div className="rounded-3xl bg-white border border-neutral-200/80 p-8 sm:p-10 shadow-xl text-center flex flex-col items-center gap-5">
-          <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+        <div className="rounded-xl bg-[#111111] border border-[#202020] p-8 sm:p-10 shadow-2xl text-center flex flex-col items-center gap-5">
+          <div className="w-16 h-16 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-800/40 flex items-center justify-center shadow-lg">
             <CheckCircle2 className="w-10 h-10" />
           </div>
 
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">¡Pedido Exitoso!</span>
-            <h1 className="text-3xl font-black text-neutral-900 mt-1">¡Gracias por tu compra!</h1>
-            <p className="text-xs text-neutral-500 mt-1">
-              Enviamos un correo de confirmación con los detalles del envío.
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">¡Pedido Confirmado!</span>
+            <h1 className="text-3xl font-bold text-white mt-1">¡Gracias por tu compra!</h1>
+            <p className="text-xs text-neutral-400 mt-1">
+              Tu pedido fue registrado en el sistema. Hacé clic abajo para enviar la notificación a nuestro WhatsApp.
             </p>
           </div>
 
-          <div className="w-full rounded-2xl bg-neutral-50 border border-neutral-200/60 p-5 text-left text-xs space-y-3">
-            <div className="flex justify-between border-b border-neutral-200/60 pb-2">
-              <span className="text-neutral-500 font-semibold">Número de Pedido:</span>
-              <span className="font-bold text-neutral-900">{order.id}</span>
+          <div className="w-full rounded-lg bg-[#181818] border border-[#202020] p-5 text-left text-xs space-y-3">
+            <div className="flex justify-between border-b border-[#202020] pb-2">
+              <span className="text-neutral-400 font-medium">Número de Pedido:</span>
+              <span className="font-mono font-bold text-white">{order.id}</span>
             </div>
-            <div className="flex justify-between border-b border-neutral-200/60 pb-2">
-              <span className="text-neutral-500 font-semibold">Estado:</span>
-              <span className="font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">
+            <div className="flex justify-between border-b border-[#202020] pb-2">
+              <span className="text-neutral-400 font-medium">Estado:</span>
+              <span className="font-semibold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/40">
                 {ORDER_STATUS_LABEL[order.status] ?? order.status}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-neutral-500 font-semibold">Total Pagado:</span>
-              <span className="font-black text-neutral-900 text-sm">{formatPrice(order.shippingCost + subtotal - transferDiscount)}</span>
+              <span className="text-neutral-400 font-medium">Total Pagado:</span>
+              <span className="font-bold text-white text-sm">{formatPrice(order.shippingCost + subtotal - transferDiscount)}</span>
             </div>
           </div>
 
+          {/* Instant WhatsApp Notification Direct Action */}
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-all shadow-lg hover:scale-[1.01]"
+          >
+            <MessageCircle className="w-5 h-5 fill-white/10" />
+            Enviar Confirmación por WhatsApp al (+54 264 570-3023)
+          </a>
+
           <div className="flex flex-col sm:flex-row gap-3 w-full pt-2">
             <Link href="/" className="w-full">
-              <Button size="lg" className="w-full font-bold">
-                Volver a la Tienda
+              <Button size="lg" variant="outline" className="w-full font-semibold border-[#333333] bg-[#181818] text-white hover:bg-[#202020]">
+                Volver a la Tienda INLA
               </Button>
             </Link>
           </div>
@@ -176,6 +217,25 @@ export default function CheckoutPage() {
         },
         shippingCost: currentShippingCost,
       });
+
+      // Instantly open WhatsApp confirmation message in new window
+      const itemListText = (items.length > 0 ? items : savedItems)
+        .map((i) => `• ${i.name} (x${i.quantity}) - ${formatPrice(i.unitPrice * i.quantity)}`)
+        .join("%0A");
+
+      const message = `🛍️ *¡NUEVA COMPRA EN INLA!*%0A%0A` +
+        `*Pedido:* %23${result.id}%0A` +
+        `*Cliente:* ${fullName || "Cliente"}%0A` +
+        `*Email:* ${email}%0A` +
+        `*Teléfono:* ${phone}%0A` +
+        `*Dirección:* ${street}, ${city}, ${state}%0A%0A` +
+        `*Productos:*%0A${itemListText}%0A%0A` +
+        `*Total Final:* ${formatPrice(result.shippingCost + subtotal - transferDiscount)}%0A` +
+        `*Método Pago:* ${paymentOption === "transfer" ? "Transferencia Bancaria" : paymentOption === "card" ? "Tarjeta de Crédito" : "Mercado Pago"}`;
+
+      const waDirectUrl = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${message}`;
+      window.open(waDirectUrl, "_blank");
+
       setOrder(result);
       setCurrentStep(5);
       clearLocal();
@@ -200,8 +260,8 @@ export default function CheckoutPage() {
   return (
     <div className="flex flex-col gap-8 pb-16">
       {/* Wizard Progress Indicator Bar */}
-      <div className="rounded-3xl bg-neutral-900 text-white p-6 sm:p-8">
-        <h1 className="text-xl sm:text-2xl font-black mb-6 text-center">Checkout Seguro</h1>
+      <div className="rounded-xl bg-[#111111] text-white border border-[#202020] p-6 sm:p-8">
+        <h1 className="text-xl sm:text-2xl font-bold mb-6 text-center">Finalizar Compra (Invitado)</h1>
 
         <div className="grid grid-cols-4 gap-2 max-w-2xl mx-auto">
           {steps.map((s) => {
@@ -212,18 +272,18 @@ export default function CheckoutPage() {
             return (
               <div key={s.num} className="flex flex-col items-center text-center gap-2">
                 <div
-                  className={`w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-xs transition-all ${
+                  className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold text-xs transition-all border ${
                     isCompleted
-                      ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/30"
+                      ? "bg-emerald-950/60 text-emerald-400 border-emerald-800/40"
                       : isActive
-                      ? "bg-brand-600 text-white shadow-md shadow-brand-600/30 ring-4 ring-brand-600/20"
-                      : "bg-white/10 text-neutral-400"
+                      ? "bg-[#202020] text-white border-neutral-500 shadow-md"
+                      : "bg-[#181818] text-neutral-400 border-[#202020]"
                   }`}
                 >
                   {isCompleted ? <Check className="w-5 h-5" /> : <Icon className="w-5 h-5" />}
                 </div>
                 <span
-                  className={`text-[11px] font-semibold hidden sm:inline ${
+                  className={`text-[11px] font-medium hidden sm:inline ${
                     isActive ? "text-white" : "text-neutral-400"
                   }`}
                 >
@@ -238,15 +298,15 @@ export default function CheckoutPage() {
       {/* Main Grid */}
       <div className="grid lg:grid-cols-12 gap-8 items-start">
         {/* Left Interactive Wizard Form (8 Cols) */}
-        <div className="lg:col-span-8 rounded-3xl bg-white border border-neutral-200/80 p-6 sm:p-8 shadow-xs flex flex-col gap-6">
+        <div className="lg:col-span-8 rounded-xl bg-[#111111] border border-[#202020] p-6 sm:p-8 shadow-md flex flex-col gap-6">
           {error && <ErrorBanner message={error} />}
 
           {/* STEP 1: DATOS PERSONALES */}
           {currentStep === 1 && (
             <div className="flex flex-col gap-4 animate-in fade-in duration-200">
-              <div className="flex items-center gap-2 border-b border-neutral-100 pb-3">
-                <User className="w-5 h-5 text-brand-600" />
-                <h2 className="text-lg font-black text-neutral-900">Paso 1: Datos Personales</h2>
+              <div className="flex items-center gap-2 border-b border-[#181818] pb-3">
+                <User className="w-5 h-5 text-white" />
+                <h2 className="text-lg font-bold text-white">Paso 1: Datos Personales</h2>
               </div>
 
               <FormField
@@ -274,7 +334,7 @@ export default function CheckoutPage() {
                   label="Teléfono / WhatsApp"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+54 11 1234-5678"
+                  placeholder="+54 264 570-3023"
                   required
                 />
               </div>
@@ -285,7 +345,7 @@ export default function CheckoutPage() {
                     if (fullName && email) setCurrentStep(2);
                   }}
                   disabled={!fullName || !email}
-                  className="font-bold"
+                  className="font-semibold bg-white text-black hover:bg-neutral-200"
                 >
                   Continuar a Dirección <ArrowRight className="w-4 h-4 ml-1" />
                 </Button>
@@ -296,9 +356,9 @@ export default function CheckoutPage() {
           {/* STEP 2: DIRECCIÓN DE ENTREGA */}
           {currentStep === 2 && (
             <div className="flex flex-col gap-4 animate-in fade-in duration-200">
-              <div className="flex items-center gap-2 border-b border-neutral-100 pb-3">
-                <MapPin className="w-5 h-5 text-brand-600" />
-                <h2 className="text-lg font-black text-neutral-900">Paso 2: Dirección de Entrega</h2>
+              <div className="flex items-center gap-2 border-b border-[#181818] pb-3">
+                <MapPin className="w-5 h-5 text-white" />
+                <h2 className="text-lg font-bold text-white">Paso 2: Dirección de Entrega</h2>
               </div>
 
               <FormField
@@ -306,7 +366,7 @@ export default function CheckoutPage() {
                 label="Calle y Número"
                 value={street}
                 onChange={(e) => setStreet(e.target.value)}
-                placeholder="Ej: Av. Corrientes 1234, Piso 4 Dep B"
+                placeholder="Ej: Av. Libertador 1234"
                 required
               />
 
@@ -316,7 +376,7 @@ export default function CheckoutPage() {
                   label="Ciudad"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  placeholder="Ej: Buenos Aires"
+                  placeholder="Ej: San Juan"
                   required
                 />
                 <FormField
@@ -324,7 +384,7 @@ export default function CheckoutPage() {
                   label="Provincia"
                   value={state}
                   onChange={(e) => setState(e.target.value)}
-                  placeholder="Ej: CABA"
+                  placeholder="Ej: San Juan"
                   required
                 />
               </div>
@@ -336,7 +396,7 @@ export default function CheckoutPage() {
                   value={postalCode}
                   onChange={(e) => setPostalCode(e.target.value)}
                   onBlur={(e) => handlePostalCodeBlur(e.target.value)}
-                  placeholder="Ej: C1043"
+                  placeholder="Ej: 5400"
                   required
                 />
                 <FormField
@@ -349,7 +409,7 @@ export default function CheckoutPage() {
               </div>
 
               <div className="pt-4 flex justify-between items-center">
-                <Button variant="outline" onClick={() => setCurrentStep(1)}>
+                <Button variant="outline" className="border-[#333333] bg-[#181818] text-white" onClick={() => setCurrentStep(1)}>
                   <ArrowLeft className="w-4 h-4 mr-1" /> Volver
                 </Button>
                 <Button
@@ -357,7 +417,7 @@ export default function CheckoutPage() {
                     if (street && city && postalCode) setCurrentStep(3);
                   }}
                   disabled={!street || !city || !postalCode}
-                  className="font-bold"
+                  className="font-semibold bg-white text-black hover:bg-neutral-200"
                 >
                   Continuar a Envío <ArrowRight className="w-4 h-4 ml-1" />
                 </Button>
@@ -368,9 +428,9 @@ export default function CheckoutPage() {
           {/* STEP 3: MÉTODO DE ENVÍO */}
           {currentStep === 3 && (
             <div className="flex flex-col gap-4 animate-in fade-in duration-200">
-              <div className="flex items-center gap-2 border-b border-neutral-100 pb-3">
-                <Truck className="w-5 h-5 text-brand-600" />
-                <h2 className="text-lg font-black text-neutral-900">Paso 3: Método de Envío</h2>
+              <div className="flex items-center gap-2 border-b border-[#181818] pb-3">
+                <Truck className="w-5 h-5 text-white" />
+                <h2 className="text-lg font-bold text-white">Paso 3: Método de Envío</h2>
               </div>
 
               <div className="flex flex-col gap-3">
@@ -382,10 +442,10 @@ export default function CheckoutPage() {
                   <label
                     key={opt.id}
                     onClick={() => setShippingOption(opt.id as any)}
-                    className={`flex items-center justify-between p-4 rounded-2xl border cursor-pointer transition-all ${
+                    className={`flex items-center justify-between p-4 rounded-xl border cursor-pointer transition-all ${
                       shippingOption === opt.id
-                        ? "border-brand-600 bg-brand-50/50 shadow-xs"
-                        : "border-neutral-200/80 bg-neutral-50 hover:bg-white"
+                        ? "border-[#333333] bg-[#181818]"
+                        : "border-[#202020] bg-[#111111] hover:bg-[#181818]"
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -394,14 +454,14 @@ export default function CheckoutPage() {
                         name="shippingOption"
                         checked={shippingOption === opt.id}
                         onChange={() => setShippingOption(opt.id as any)}
-                        className="accent-brand-600 w-4 h-4"
+                        className="accent-white w-4 h-4"
                       />
                       <div>
-                        <h4 className="font-bold text-sm text-neutral-900">{opt.title}</h4>
-                        <p className="text-xs text-neutral-500">{opt.desc}</p>
+                        <h4 className="font-bold text-sm text-white">{opt.title}</h4>
+                        <p className="text-xs text-neutral-400">{opt.desc}</p>
                       </div>
                     </div>
-                    <span className="font-black text-sm text-neutral-900">
+                    <span className="font-bold text-sm text-white">
                       {opt.cost === 0 ? "GRATIS" : formatPrice(opt.cost)}
                     </span>
                   </label>
@@ -409,10 +469,10 @@ export default function CheckoutPage() {
               </div>
 
               <div className="pt-4 flex justify-between items-center">
-                <Button variant="outline" onClick={() => setCurrentStep(2)}>
+                <Button variant="outline" className="border-[#333333] bg-[#181818] text-white" onClick={() => setCurrentStep(2)}>
                   <ArrowLeft className="w-4 h-4 mr-1" /> Volver
                 </Button>
-                <Button onClick={() => setCurrentStep(4)} className="font-bold">
+                <Button onClick={() => setCurrentStep(4)} className="font-semibold bg-white text-black hover:bg-neutral-200">
                   Continuar a Pago <ArrowRight className="w-4 h-4 ml-1" />
                 </Button>
               </div>
@@ -422,24 +482,24 @@ export default function CheckoutPage() {
           {/* STEP 4: MÉTODO DE PAGO */}
           {currentStep === 4 && (
             <div className="flex flex-col gap-4 animate-in fade-in duration-200">
-              <div className="flex items-center gap-2 border-b border-neutral-100 pb-3">
-                <CreditCard className="w-5 h-5 text-brand-600" />
-                <h2 className="text-lg font-black text-neutral-900">Paso 4: Método de Pago</h2>
+              <div className="flex items-center gap-2 border-b border-[#181818] pb-3">
+                <CreditCard className="w-5 h-5 text-white" />
+                <h2 className="text-lg font-bold text-white">Paso 4: Método de Pago</h2>
               </div>
 
               <div className="flex flex-col gap-3">
                 {[
-                  { id: "card", title: "Tarjeta de Crédito / Débito", desc: "Hasta 12 cuotas sin interés con Visa/MasterCard" },
-                  { id: "transfer", title: "Transferencia Bancaria directa", desc: "🎉 Obtené 10% OFF EXTRA inmediato" },
-                  { id: "mercadopago", title: "MercadoPago", desc: "Dinero en cuenta o tarjeta de MercadoPago" },
+                  { id: "card", title: "Tarjeta de Crédito / Débito", desc: "Pago directo y seguro" },
+                  { id: "transfer", title: "Transferencia Bancaria", desc: "🎉 Obtené 10% OFF EXTRA inmediato" },
+                  { id: "mercadopago", title: "Mercado Pago (Preparado)", desc: "Preparado para integración posterior" },
                 ].map((opt) => (
                   <label
                     key={opt.id}
                     onClick={() => setPaymentOption(opt.id as any)}
-                    className={`flex items-center justify-between p-4 rounded-2xl border cursor-pointer transition-all ${
+                    className={`flex items-center justify-between p-4 rounded-xl border cursor-pointer transition-all ${
                       paymentOption === opt.id
-                        ? "border-brand-600 bg-brand-50/50 shadow-xs"
-                        : "border-neutral-200/80 bg-neutral-50 hover:bg-white"
+                        ? "border-[#333333] bg-[#181818]"
+                        : "border-[#202020] bg-[#111111] hover:bg-[#181818]"
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -448,11 +508,11 @@ export default function CheckoutPage() {
                         name="paymentOption"
                         checked={paymentOption === opt.id}
                         onChange={() => setPaymentOption(opt.id as any)}
-                        className="accent-brand-600 w-4 h-4"
+                        className="accent-white w-4 h-4"
                       />
                       <div>
-                        <h4 className="font-bold text-sm text-neutral-900">{opt.title}</h4>
-                        <p className="text-xs text-neutral-500">{opt.desc}</p>
+                        <h4 className="font-bold text-sm text-white">{opt.title}</h4>
+                        <p className="text-xs text-neutral-400">{opt.desc}</p>
                       </div>
                     </div>
                   </label>
@@ -460,15 +520,16 @@ export default function CheckoutPage() {
               </div>
 
               <div className="pt-4 flex justify-between items-center">
-                <Button variant="outline" onClick={() => setCurrentStep(3)}>
+                <Button variant="outline" className="border-[#333333] bg-[#181818] text-white" onClick={() => setCurrentStep(3)}>
                   <ArrowLeft className="w-4 h-4 mr-1" /> Volver
                 </Button>
                 <Button
                   onClick={handleSubmitOrder}
                   isLoading={submitting}
-                  className="font-extrabold text-base px-8 py-3.5 shadow-xl shadow-brand-600/30"
+                  className="font-bold text-base px-8 py-3 bg-[#25D366] hover:bg-emerald-500 text-white shadow-xl flex items-center gap-2"
                 >
-                  Confirmar y Pagar ({formatPrice(totalAmount)})
+                  <MessageCircle className="w-5 h-5 fill-white/20" />
+                  Confirmar y Notificar por WhatsApp ({formatPrice(totalAmount)})
                 </Button>
               </div>
             </div>
@@ -476,54 +537,54 @@ export default function CheckoutPage() {
         </div>
 
         {/* Right Column: Order Items Summary (4 Cols) */}
-        <div className="lg:col-span-4 rounded-3xl bg-white border border-neutral-200/80 p-6 shadow-xs flex flex-col gap-4 sticky top-24">
-          <h3 className="font-black text-neutral-900 text-base border-b border-neutral-100 pb-3">
-            Resumen de Productos ({itemCount})
+        <div className="lg:col-span-4 rounded-xl bg-[#111111] border border-[#202020] p-6 shadow-md flex flex-col gap-4 sticky top-24">
+          <h3 className="font-bold text-white text-base border-b border-[#181818] pb-3">
+            Resumen ({itemCount} productos)
           </h3>
 
           <div className="max-h-60 overflow-y-auto space-y-3 pr-1">
-            {items.map((item) => (
+            {(items.length > 0 ? items : savedItems).map((item) => (
               <div key={item.id} className="flex items-center justify-between text-xs gap-3">
                 <div className="min-w-0">
-                  <p className="font-bold text-neutral-900 truncate">{item.name}</p>
-                  <p className="text-neutral-400 font-medium">Cant: {item.quantity}</p>
+                  <p className="font-semibold text-white truncate">{item.name}</p>
+                  <p className="text-neutral-400 font-normal">Cant: {item.quantity}</p>
                 </div>
-                <span className="font-bold text-neutral-900 shrink-0">
+                <span className="font-bold text-white shrink-0">
                   {formatPrice(item.unitPrice * item.quantity)}
                 </span>
               </div>
             ))}
           </div>
 
-          <div className="space-y-2 pt-3 border-t border-neutral-100 text-xs font-medium text-neutral-600">
+          <div className="space-y-2 pt-3 border-t border-[#181818] text-xs font-medium text-neutral-400">
             <div className="flex justify-between">
               <span>Subtotal</span>
-              <span className="font-bold text-neutral-900">{formatPrice(subtotal)}</span>
+              <span className="font-bold text-white">{formatPrice(subtotal)}</span>
             </div>
 
             {transferDiscount > 0 && (
-              <div className="flex justify-between text-emerald-600 font-bold">
+              <div className="flex justify-between text-emerald-400 font-bold">
                 <span>Descuento Transferencia (10%)</span>
                 <span>-{formatPrice(transferDiscount)}</span>
               </div>
             )}
 
             <div className="flex justify-between">
-              <span>Costo de Envío</span>
-              <span className="font-bold text-neutral-900">
+              <span>Envío</span>
+              <span className="font-bold text-white">
                 {currentShippingCost === 0 ? "GRATIS" : formatPrice(currentShippingCost)}
               </span>
             </div>
 
-            <div className="flex justify-between border-t border-neutral-100 pt-3 text-base font-black text-neutral-900">
+            <div className="flex justify-between border-t border-[#181818] pt-3 text-base font-bold text-white">
               <span>Total Final</span>
-              <span className="text-brand-600">{formatPrice(totalAmount)}</span>
+              <span>{formatPrice(totalAmount)}</span>
             </div>
           </div>
 
-          <div className="flex items-center justify-center gap-1 text-[11px] text-neutral-400 font-medium pt-1">
-            <ShieldCheck className="w-4 h-4 text-emerald-500" />
-            <span>Transacción 100% Encriptada y Segura</span>
+          <div className="flex items-center justify-center gap-1.5 text-[11px] text-neutral-400 font-medium pt-1">
+            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <span>Compra protegida y stock reservado</span>
           </div>
         </div>
       </div>

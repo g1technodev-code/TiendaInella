@@ -43,22 +43,22 @@ export function ImageUploader({ images, onChange, token }: ImageUploaderProps) {
 
   return (
     <div>
-      <span className="text-sm font-medium text-neutral-700">Imágenes</span>
+      <span className="text-xs font-semibold uppercase tracking-wider text-neutral-300">Imágenes del Producto</span>
       <div className="mt-2 flex flex-wrap gap-3">
         {images.map((url) => (
-          <div key={url} className="relative h-20 w-20 overflow-hidden rounded-lg border border-neutral-200">
+          <div key={url} className="relative h-20 w-20 overflow-hidden rounded-lg border border-[#333333] bg-[#181818]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={mediaUrl(url)} alt="" className="h-full w-full object-cover" />
             <button
               type="button"
               onClick={() => removeImage(url)}
-              className="absolute right-0 top-0 rounded-bl bg-black/60 px-1.5 text-xs text-white"
+              className="absolute right-0 top-0 rounded-bl bg-black/80 px-2 py-0.5 text-xs text-rose-400 hover:text-white"
             >
               ×
             </button>
           </div>
         ))}
-        <label className="flex h-20 w-20 cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-neutral-300 text-center text-xs text-neutral-500 hover:border-brand-400">
+        <label className="flex h-20 w-20 cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-[#333333] bg-[#181818] text-center text-xs font-semibold text-neutral-300 hover:border-neutral-400 hover:text-white transition-colors">
           {uploading ? "Subiendo..." : "+ Subir"}
           <input
             type="file"
@@ -70,7 +70,7 @@ export function ImageUploader({ images, onChange, token }: ImageUploaderProps) {
           />
         </label>
       </div>
-      {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
+      {error && <p className="mt-1 text-xs text-rose-400 font-semibold">{error}</p>}
     </div>
   );
 }

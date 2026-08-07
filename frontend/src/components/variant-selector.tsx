@@ -19,11 +19,11 @@ export function VariantSelector({ options, selectedId, onSelect }: VariantSelect
           type="button"
           disabled={option.disabled}
           onClick={() => onSelect(option.id)}
-          className={`rounded-lg border px-3 py-2 text-sm transition ${
+          className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${
             option.id === selectedId
-              ? "border-brand-600 bg-brand-50 text-brand-700"
-              : "border-neutral-300 text-neutral-700 hover:border-brand-400"
-          } ${option.disabled ? "cursor-not-allowed opacity-40 hover:border-neutral-300" : ""}`}
+              ? "border-neutral-400 bg-[#202020] text-white"
+              : "border-[#333333] bg-[#181818] text-neutral-300 hover:border-neutral-500 hover:text-white"
+          } ${option.disabled ? "cursor-not-allowed opacity-30 line-through border-[#202020] hover:border-[#202020]" : ""}`}
         >
           {option.label}
         </button>

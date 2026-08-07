@@ -9,6 +9,7 @@ import { FormField } from "../form-field";
 import { ErrorBanner } from "../error-banner";
 import { ImageUploader } from "./image-uploader";
 import { ApiError } from "../../lib/api/client";
+import { Button } from "../ui/button";
 
 const SIZES: ApparelSize[] = ["XS", "S", "M", "L", "XL", "XXL"];
 const GENDERS: ApparelGender[] = ["MALE", "FEMALE", "UNISEX", "KIDS"];
@@ -37,7 +38,7 @@ function emptyVariant(): VariantRow {
   };
 }
 
-const inputClass = "rounded-lg border border-neutral-300 px-2 py-2 text-sm";
+const inputClass = "rounded-lg border border-[#333333] bg-[#181818] px-3 py-2 text-xs font-semibold text-white placeholder:text-neutral-500 outline-none focus:border-neutral-400";
 
 interface ApparelProductFormProps {
   productId?: string;
@@ -146,8 +147,8 @@ export function ApparelProductForm({ productId, initialProduct }: ApparelProduct
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       {error && <ErrorBanner message={error} />}
 
-      <div className="grid gap-4 rounded-xl border border-neutral-200 bg-white p-5">
-        <h2 className="font-semibold text-neutral-900">Datos generales</h2>
+      <div className="grid gap-4 rounded-xl border border-[#202020] bg-[#111111] p-6 shadow-md">
+        <h2 className="font-bold text-white text-sm border-b border-[#181818] pb-3">Datos Generales del Producto</h2>
         <FormField id="name" label="Nombre" value={name} onChange={(e) => setName(e.target.value)} required />
         <FormField
           id="description"
@@ -159,7 +160,7 @@ export function ApparelProductForm({ productId, initialProduct }: ApparelProduct
         <div className="grid grid-cols-2 gap-4">
           <FormField
             id="price"
-            label="Precio base"
+            label="Precio Base"
             type="number"
             min="0"
             value={price}
@@ -176,14 +177,14 @@ export function ApparelProductForm({ productId, initialProduct }: ApparelProduct
         <ImageUploader images={images} onChange={setImages} token={token} />
       </div>
 
-      <div className="rounded-xl border border-neutral-200 bg-white p-5">
-        <div className="flex items-center justify-between">
-          <h2 className="font-semibold text-neutral-900">Guía de talles</h2>
-          <button type="button" onClick={addSizeGuideRow} className="text-sm font-medium text-brand-700 hover:underline">
+      <div className="rounded-xl border border-[#202020] bg-[#111111] p-6 shadow-md">
+        <div className="flex items-center justify-between border-b border-[#181818] pb-3">
+          <h2 className="font-bold text-white text-sm">Guía de Talles</h2>
+          <button type="button" onClick={addSizeGuideRow} className="text-xs font-semibold text-neutral-300 hover:text-white underline">
             + Agregar fila
           </button>
         </div>
-        <div className="mt-3 flex flex-col gap-2">
+        <div className="mt-4 flex flex-col gap-2">
           {sizeGuide.map((row, index) => (
             <div key={index} className="grid grid-cols-6 items-end gap-2">
               <select
@@ -236,7 +237,7 @@ export function ApparelProductForm({ productId, initialProduct }: ApparelProduct
               <button
                 type="button"
                 onClick={() => removeSizeGuideRow(index)}
-                className="text-sm font-medium text-red-600 hover:underline"
+                className="text-xs font-semibold text-rose-400 hover:underline"
               >
                 Quitar
               </button>
@@ -245,16 +246,16 @@ export function ApparelProductForm({ productId, initialProduct }: ApparelProduct
         </div>
       </div>
 
-      <div className="rounded-xl border border-neutral-200 bg-white p-5">
-        <div className="flex items-center justify-between">
-          <h2 className="font-semibold text-neutral-900">Variantes</h2>
-          <button type="button" onClick={addVariant} className="text-sm font-medium text-brand-700 hover:underline">
+      <div className="rounded-xl border border-[#202020] bg-[#111111] p-6 shadow-md">
+        <div className="flex items-center justify-between border-b border-[#181818] pb-3">
+          <h2 className="font-bold text-white text-sm">Variantes (SKU, Talle, Color, Stock)</h2>
+          <button type="button" onClick={addVariant} className="text-xs font-semibold text-neutral-300 hover:text-white underline">
             + Agregar variante
           </button>
         </div>
-        <div className="mt-3 flex flex-col gap-4">
+        <div className="mt-4 flex flex-col gap-4">
           {variants.map((variant, index) => (
-            <div key={index} className="grid grid-cols-2 gap-3 rounded-lg border border-neutral-200 p-3 sm:grid-cols-4">
+            <div key={index} className="grid grid-cols-2 gap-3 rounded-lg border border-[#202020] bg-[#181818] p-3 sm:grid-cols-4">
               <input
                 placeholder="SKU"
                 value={variant.sku}
@@ -284,7 +285,7 @@ export function ApparelProductForm({ productId, initialProduct }: ApparelProduct
                 type="color"
                 value={variant.hexColor}
                 onChange={(e) => updateVariant(index, { hexColor: e.target.value })}
-                className="h-10 w-full rounded-lg border border-neutral-300"
+                className="h-9 w-full rounded-lg border border-[#333333] bg-[#181818] cursor-pointer"
               />
               <input
                 placeholder="Composición"
@@ -325,7 +326,7 @@ export function ApparelProductForm({ productId, initialProduct }: ApparelProduct
               <button
                 type="button"
                 onClick={() => removeVariant(index)}
-                className="text-sm font-medium text-red-600 hover:underline"
+                className="text-xs font-semibold text-rose-400 hover:underline"
               >
                 Quitar variante
               </button>
@@ -334,13 +335,13 @@ export function ApparelProductForm({ productId, initialProduct }: ApparelProduct
         </div>
       </div>
 
-      <button
+      <Button
         type="submit"
-        disabled={submitting}
-        className="rounded-lg bg-brand-600 px-4 py-3 font-medium text-white hover:bg-brand-700 disabled:opacity-60"
+        isLoading={submitting}
+        className="w-full font-bold bg-white text-black hover:bg-neutral-200 py-3"
       >
         {submitting ? "Guardando..." : productId ? "Guardar cambios" : "Crear producto"}
-      </button>
+      </Button>
     </form>
   );
 }
