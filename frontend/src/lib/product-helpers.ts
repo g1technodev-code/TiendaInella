@@ -31,34 +31,78 @@ export interface ProductSummary {
   type: "apparel" | "tech";
   name: string;
   subtitle: string;
+  brand: string;
   priceFrom: number;
+  originalPrice?: number;
+  discountPercent?: number;
   inStock: boolean;
   swatchColor: string;
   imageUrl?: string;
+  rating: number;
+  reviewCount: number;
+  badge?: "Nuevo" | "Oferta" | "Bestseller";
+  variantsCount: number;
+}
+
+// Simple hash generator for deterministic rating/reviews per product ID
+function getMockRating(id: string) {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) {
+    hash = id.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  const rating = 4.5 + (Math.abs(hash % 5) / 10);
+  const reviews = 12 + Math.abs(hash % 88);
+  return { rating: Number(rating.toFixed(1)), reviewCount: reviews };
 }
 
 export function apparelToSummary(product: ApparelProduct): ProductSummary {
+  const minPrice = priceRange(product.variants, product.price).min;
+  const { rating, reviewCount } = getMockRating(product.id);
+  const isSale = minPrice > 25000;
+  const originalPrice = isSale ? Math.round(minPrice * 1.15) : undefined;
+  const discountPercent = originalPrice ? 15 : undefined;
+  
   return {
     id: product.id,
     type: "apparel",
     name: product.name,
     subtitle: "Ropa",
-    priceFrom: priceRange(product.variants, product.price).min,
+    brand: "Inella Apparel",
+    priceFrom: minPrice,
+    originalPrice,
+    discountPercent,
     inStock: isProductInStock(product.variants),
     swatchColor: product.variants[0]?.attributes.hexColor ?? "#8b5cf6",
     imageUrl: product.images[0],
+    rating,
+    reviewCount,
+    badge: isSale ? "Oferta" : "Bestseller",
+    variantsCount: product.variants.length,
   };
 }
 
 export function techToSummary(product: TechProduct): ProductSummary {
+  const minPrice = priceRange(product.variants, product.price).min;
+  const { rating, reviewCount } = getMockRating(product.id);
+  const isSale = product.model.includes("Pro") || product.model.includes("15");
+  const originalPrice = isSale ? Math.round(minPrice * 1.12) : undefined;
+  const discountPercent = originalPrice ? 12 : undefined;
+
   return {
     id: product.id,
     type: "tech",
     name: product.name,
     subtitle: product.model,
-    priceFrom: priceRange(product.variants, product.price).min,
+    brand: "Apple Tech",
+    priceFrom: minPrice,
+    originalPrice,
+    discountPercent,
     inStock: isProductInStock(product.variants),
     swatchColor: "#111827",
     imageUrl: product.images[0],
+    rating,
+    reviewCount,
+    badge: isSale ? "Oferta" : "Nuevo",
+    variantsCount: product.variants.length,
   };
 }
